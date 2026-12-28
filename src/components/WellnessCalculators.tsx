@@ -1,0 +1,758 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  Activity,
+  Calculator,
+  Droplets,
+  Flame,
+  RotateCcw,
+  Scale,
+  X,
+} from "lucide-react";
+import { BookConsultationButton } from "./BookConsultationButton";
+
+type CalculatorId = "bmi" | "water" | "calories" | "ideal-weight";
+
+interface CalculatorCardMeta {
+  id: CalculatorId;
+  title: string;
+  description: string;
+  badge: string;
+  icon: typeof Calculator;
+}
+
+const CALCULATOR_CARDS: CalculatorCardMeta[] = [
+  {
+    id: "bmi",
+    title: "BMI Calculator",
+    description:
+      "Check your Body Mass Index score and see where it falls on the standard adult range.",
+    badge: "Body Mass Index",
+    icon: Scale,
+  },
+  {
+    id: "water",
+    title: "Water Intake Calculator",
+    description:
+      "Estimate your daily hydration needs in liters and glasses based on weight and activity.",
+    badge: "Daily Hydration",
+    icon: Droplets,
+  },
+  {
+    id: "calories",
+    title: "Daily Calorie Calculator",
+    description:
+      "Estimate your Basal Metabolic Rate (BMR) and daily maintenance energy using Mifflin-St Jeor.",
+    badge: "BMR & Maintenance",
+    icon: Flame,
+  },
+  {
+    id: "ideal-weight",
+    title: "Ideal Weight Calculator",
+    description:
+      "Explore an estimated healthy adult weight range based on your height and standard BMI bands.",
+    badge: "Healthy Range",
+    icon: Activity,
+  },
+];
+
+export function WellnessCalculators() {
+  const [activeCalc, setActiveCalc] = useState<CalculatorId | null>(null);
+
+  useEffect(() => {
+    if (!activeCalc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveCalc(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeCalc]);
+
+  return (
+    <div>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {CALCULATOR_CARDS.map((card) => {
+          const Icon = card.icon;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => setActiveCalc(card.id)}
+              className="group flex h-full flex-col justify-between rounded-2xl border border-[#0B3D2E]/12 bg-white p-6 text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0B3D2E]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8CF665]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B3D2E]/8 text-[#0B3D2E] transition-colors group-hover:bg-[#0B3D2E] group-hover:text-[#8CF665]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="rounded-full bg-[#F8F7F1] px-2.5 py-1 text-[11px] font-medium text-[#0B3D2E]/80 border border-[#0B3D2E]/10">
+                    {card.badge}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-serif text-xl font-semibold text-[#17251E]">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#17251E]/75">
+                  {card.description}
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#0B3D2E] group-hover:underline underline-offset-4">
+                <Calculator className="h-4 w-4 text-[#C8A44D]" aria-hidden="true" />
+                Open Calculator
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeCalc ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="calc-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#073B2C]/65 p-4 backdrop-blur-xs"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveCalc(null);
+          }}
+        >
+          <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#0B3D2E]/15 bg-[#F8F7F1] p-6 shadow-2xl sm:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[#0B3D2E]/10 pb-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
+                  Free Wellness Tool
+                </p>
+                <h3
+                  id="calc-modal-title"
+                  className="mt-1 font-serif text-2xl font-semibold text-[#0B3D2E]"
+                >
+                  {CALCULATOR_CARDS.find((c) => c.id === activeCalc)?.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveCalc(null)}
+                aria-label="Close calculator modal"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0B3D2E]/15 bg-white text-[#17251E] transition-colors hover:bg-[#0B3D2E] hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Quick switcher */}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {CALCULATOR_CARDS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveCalc(tab.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    activeCalc === tab.id
+                      ? "bg-[#0B3D2E] text-white"
+                      : "bg-white text-[#17251E]/80 border border-[#0B3D2E]/12 hover:border-[#0B3D2E]/35"
+                  }`}
+                >
+                  {tab.title}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-6">
+              {activeCalc === "bmi" ? <BmiCalculatorPanel /> : null}
+              {activeCalc === "water" ? <WaterCalculatorPanel /> : null}
+              {activeCalc === "calories" ? <CalorieCalculatorPanel /> : null}
+              {activeCalc === "ideal-weight" ? <IdealWeightCalculatorPanel /> : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function BmiCalculatorPanel() {
+  const [heightCm, setHeightCm] = useState("162");
+  const [weightKg, setWeightKg] = useState("64");
+
+  const h = parseFloat(heightCm);
+  const w = parseFloat(weightKg);
+
+  const heightError =
+    !heightCm || Number.isNaN(h) || h < 100 || h > 250
+      ? "Enter a valid height between 100 and 250 cm."
+      : "";
+  const weightError =
+    !weightKg || Number.isNaN(w) || w < 25 || w > 300
+      ? "Enter a valid weight between 25 and 300 kg."
+      : "";
+
+  const isValid = !heightError && !weightError;
+  const bmi = isValid ? w / ((h / 100) * (h / 100)) : 0;
+
+  let category = "";
+  let badgeColor = "bg-[#0B3D2E]/10 text-[#0B3D2E]";
+  if (isValid) {
+    if (bmi < 18.5) {
+      category = "Underweight";
+      badgeColor = "bg-amber-100 text-amber-900";
+    } else if (bmi < 25) {
+      category = "Healthy Weight";
+      badgeColor = "bg-[#8CF665]/35 text-[#073B2C]";
+    } else if (bmi < 30) {
+      category = "Overweight";
+      badgeColor = "bg-amber-100 text-amber-900";
+    } else {
+      category = "Obesity Range";
+      badgeColor = "bg-rose-100 text-rose-900";
+    }
+  }
+
+  // Clamp bar position between 12 and 40 BMI
+  const barPercent = isValid
+    ? Math.max(2, Math.min(98, ((bmi - 12) / (40 - 12)) * 100))
+    : 0;
+
+  const reset = () => {
+    setHeightCm("");
+    setWeightKg("");
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="bmi-height"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Height (cm)
+          </label>
+          <input
+            id="bmi-height"
+            type="number"
+            inputMode="decimal"
+            min={100}
+            max={250}
+            placeholder="e.g. 162"
+            value={heightCm}
+            onChange={(e) => setHeightCm(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {heightError ? (
+            <p className="mt-1 text-xs text-rose-700">{heightError}</p>
+          ) : null}
+        </div>
+        <div>
+          <label
+            htmlFor="bmi-weight"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Weight (kg)
+          </label>
+          <input
+            id="bmi-weight"
+            type="number"
+            inputMode="decimal"
+            min={25}
+            max={300}
+            placeholder="e.g. 64"
+            value={weightKg}
+            onChange={(e) => setWeightKg(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {weightError ? (
+            <p className="mt-1 text-xs text-rose-700">{weightError}</p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#17251E] hover:bg-[#0B3D2E]/5"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          Reset
+        </button>
+      </div>
+
+      {isValid ? (
+        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-white p-5 space-y-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-[#17251E]/60">
+                Your Estimated BMI
+              </p>
+              <p className="mt-0.5 font-serif text-4xl font-semibold text-[#0B3D2E]">
+                {bmi.toFixed(1)}
+              </p>
+            </div>
+            <span
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${badgeColor}`}
+            >
+              {category}
+            </span>
+          </div>
+
+          {/* Visual BMI indicator */}
+          <div>
+            <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#F8F7F1] flex">
+              <div className="h-full w-[23%] bg-amber-300" title="Underweight (<18.5)" />
+              <div className="h-full w-[23%] bg-[#8CF665]" title="Healthy (18.5-24.9)" />
+              <div className="h-full w-[18%] bg-amber-400" title="Overweight (25-29.9)" />
+              <div className="h-full w-[36%] bg-rose-400" title="Obesity (30+)" />
+            </div>
+            <div className="relative h-4 w-full">
+              <span
+                className="absolute top-1 -translate-x-1/2 h-3 w-3 rotate-45 bg-[#0B3D2E] border border-white"
+                style={{ left: `${barPercent}%` }}
+                aria-hidden="true"
+              />
+            </div>
+            <div className="flex justify-between text-[11px] text-[#17251E]/65">
+              <span>Underweight (&lt;18.5)</span>
+              <span>Healthy (18.5–24.9)</span>
+              <span>Overweight (25–29.9)</span>
+              <span>30+</span>
+            </div>
+          </div>
+
+          <p className="text-xs leading-relaxed text-[#17251E]/70">
+            Note: BMI is a general screening measure for adults and is not a medical
+            diagnosis of body fatness or overall health.
+          </p>
+
+          <div className="pt-2 border-t border-[#0B3D2E]/10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[#0B3D2E]">
+              Want personalized guidance for your goals?
+            </span>
+            <BookConsultationButton
+              label="Book Consultation"
+              variant="primary"
+              size="sm"
+              customMessage={`Hello Namrata, I checked my BMI (${bmi.toFixed(1)} - ${category}) on the HEALTHYWITHNAMS website and would like to book a wellness consultation.`}
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function WaterCalculatorPanel() {
+  const [weightKg, setWeightKg] = useState("64");
+  const [activity, setActivity] = useState<"sedentary" | "moderate" | "active">(
+    "moderate"
+  );
+
+  const w = parseFloat(weightKg);
+  const weightError =
+    !weightKg || Number.isNaN(w) || w < 25 || w > 300
+      ? "Enter a valid body weight between 25 and 300 kg."
+      : "";
+  const isValid = !weightError;
+
+  const extra =
+    activity === "sedentary" ? 0 : activity === "moderate" ? 0.35 : 0.7;
+  const liters = isValid ? w * 0.033 + extra : 0;
+  const glasses = isValid ? Math.round((liters * 1000) / 250) : 0;
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="water-weight"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Body Weight (kg)
+          </label>
+          <input
+            id="water-weight"
+            type="number"
+            inputMode="decimal"
+            min={25}
+            max={300}
+            placeholder="e.g. 64"
+            value={weightKg}
+            onChange={(e) => setWeightKg(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {weightError ? (
+            <p className="mt-1 text-xs text-rose-700">{weightError}</p>
+          ) : null}
+        </div>
+        <div>
+          <label
+            htmlFor="water-activity"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Activity Level
+          </label>
+          <select
+            id="water-activity"
+            value={activity}
+            onChange={(e) =>
+              setActivity(e.target.value as "sedentary" | "moderate" | "active")
+            }
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          >
+            <option value="sedentary">Light / Sedentary</option>
+            <option value="moderate">Moderate Daily Activity</option>
+            <option value="active">Active / Regular Workouts</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => {
+            setWeightKg("");
+            setActivity("moderate");
+          }}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#17251E] hover:bg-[#0B3D2E]/5"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          Reset
+        </button>
+      </div>
+
+      {isValid ? (
+        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-white p-5 space-y-4 shadow-xs">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-xl bg-[#F8F7F1] p-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#17251E]/60">
+                Estimated Daily Water
+              </p>
+              <p className="mt-1 font-serif text-3xl font-semibold text-[#0B3D2E]">
+                {liters.toFixed(1)} Liters
+              </p>
+            </div>
+            <div className="rounded-xl bg-[#F8F7F1] p-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#17251E]/60">
+                Approx. 250 ml Glasses
+              </p>
+              <p className="mt-1 font-serif text-3xl font-semibold text-[#0B3D2E]">
+                ~{glasses} Glasses
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs leading-relaxed text-[#17251E]/70">
+            This is a general daily estimate. Individual hydration needs vary depending
+            on climate, personal health conditions, diet, and daily activity.
+          </p>
+
+          <div className="pt-2 border-t border-[#0B3D2E]/10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[#0B3D2E]">
+              Build better daily wellness habits with coaching
+            </span>
+            <BookConsultationButton
+              label="Book Consultation"
+              variant="primary"
+              size="sm"
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function CalorieCalculatorPanel() {
+  const [age, setAge] = useState("30");
+  const [gender, setGender] = useState<"female" | "male">("female");
+  const [heightCm, setHeightCm] = useState("162");
+  const [weightKg, setWeightKg] = useState("64");
+  const [activityFactor, setActivityFactor] = useState("1.55");
+
+  const a = parseFloat(age);
+  const h = parseFloat(heightCm);
+  const w = parseFloat(weightKg);
+  const factor = parseFloat(activityFactor);
+
+  const ageErr =
+    !age || Number.isNaN(a) || a < 15 || a > 100
+      ? "Enter an age between 15 and 100 years."
+      : "";
+  const heightErr =
+    !heightCm || Number.isNaN(h) || h < 100 || h > 250
+      ? "Enter a height between 100 and 250 cm."
+      : "";
+  const weightErr =
+    !weightKg || Number.isNaN(w) || w < 25 || w > 300
+      ? "Enter a weight between 25 and 300 kg."
+      : "";
+
+  const isValid = !ageErr && !heightErr && !weightErr;
+
+  // Mifflin-St Jeor Equation
+  const bmr = isValid
+    ? 10 * w + 6.25 * h - 5 * a + (gender === "male" ? 5 : -161)
+    : 0;
+  const maintenance = isValid ? Math.round(bmr * factor) : 0;
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="cal-age"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Age (years)
+          </label>
+          <input
+            id="cal-age"
+            type="number"
+            min={15}
+            max={100}
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {ageErr ? <p className="mt-1 text-xs text-rose-700">{ageErr}</p> : null}
+        </div>
+        <div>
+          <label
+            htmlFor="cal-gender"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Gender
+          </label>
+          <select
+            id="cal-gender"
+            value={gender}
+            onChange={(e) => setGender(e.target.value as "female" | "male")}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          >
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </div>
+        <div>
+          <label
+            htmlFor="cal-height"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Height (cm)
+          </label>
+          <input
+            id="cal-height"
+            type="number"
+            inputMode="decimal"
+            min={100}
+            max={250}
+            value={heightCm}
+            onChange={(e) => setHeightCm(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {heightErr ? (
+            <p className="mt-1 text-xs text-rose-700">{heightErr}</p>
+          ) : null}
+        </div>
+        <div>
+          <label
+            htmlFor="cal-weight"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Weight (kg)
+          </label>
+          <input
+            id="cal-weight"
+            type="number"
+            inputMode="decimal"
+            min={25}
+            max={300}
+            value={weightKg}
+            onChange={(e) => setWeightKg(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {weightErr ? (
+            <p className="mt-1 text-xs text-rose-700">{weightErr}</p>
+          ) : null}
+        </div>
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="cal-activity"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Activity Level
+          </label>
+          <select
+            id="cal-activity"
+            value={activityFactor}
+            onChange={(e) => setActivityFactor(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          >
+            <option value="1.2">Sedentary (Desk routine, minimal exercise)</option>
+            <option value="1.375">Lightly Active (Light activity 1–3 days/week)</option>
+            <option value="1.55">Moderately Active (Moderate activity 3–5 days/week)</option>
+            <option value="1.725">Very Active (Hard exercise 6–7 days/week)</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => {
+            setAge("");
+            setHeightCm("");
+            setWeightKg("");
+          }}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#17251E] hover:bg-[#0B3D2E]/5"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          Reset
+        </button>
+      </div>
+
+      {isValid ? (
+        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-white p-5 space-y-4 shadow-xs">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-xl bg-[#F8F7F1] p-4">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#17251E]/60">
+                Estimated BMR
+              </p>
+              <p className="mt-1 font-serif text-3xl font-semibold text-[#0B3D2E]">
+                {Math.round(bmr)} kcal
+              </p>
+              <p className="mt-1 text-[11px] text-[#17251E]/60">Mifflin-St Jeor estimate</p>
+            </div>
+            <div className="rounded-xl bg-[#0B3D2E] p-4 text-white">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#8CF665]">
+                Maintenance Calories
+              </p>
+              <p className="mt-1 font-serif text-3xl font-semibold">
+                {maintenance} kcal/day
+              </p>
+              <p className="mt-1 text-[11px] text-white/70">Estimated daily energy</p>
+            </div>
+          </div>
+
+          <p className="text-xs leading-relaxed text-[#17251E]/70">
+            Disclaimer: Estimated BMR and maintenance calorie numbers are educational
+            references only and should not be treated as medical prescriptions.
+          </p>
+
+          <div className="pt-2 border-t border-[#0B3D2E]/10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[#0B3D2E]">
+              Need practical nutrition &amp; lifestyle coaching?
+            </span>
+            <BookConsultationButton
+              label="Book Consultation"
+              variant="primary"
+              size="sm"
+              customMessage={`Hello Namrata, I used the Daily Calorie Calculator (estimated maintenance: ${maintenance} kcal/day) on HEALTHYWITHNAMS and would like to book a consultation.`}
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function IdealWeightCalculatorPanel() {
+  const [heightCm, setHeightCm] = useState("162");
+  const [gender, setGender] = useState<"female" | "male">("female");
+
+  const h = parseFloat(heightCm);
+  const heightErr =
+    !heightCm || Number.isNaN(h) || h < 100 || h > 250
+      ? "Enter a valid height between 100 and 250 cm."
+      : "";
+  const isValid = !heightErr;
+
+  const hMeters = h / 100;
+  const minHealthy = isValid ? 18.5 * hMeters * hMeters : 0;
+  const maxHealthy = isValid ? 24.9 * hMeters * hMeters : 0;
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="iw-height"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Height (cm)
+          </label>
+          <input
+            id="iw-height"
+            type="number"
+            inputMode="decimal"
+            min={100}
+            max={250}
+            value={heightCm}
+            onChange={(e) => setHeightCm(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          />
+          {heightErr ? (
+            <p className="mt-1 text-xs text-rose-700">{heightErr}</p>
+          ) : null}
+        </div>
+        <div>
+          <label
+            htmlFor="iw-gender"
+            className="block text-sm font-medium text-[#17251E]"
+          >
+            Gender (Context)
+          </label>
+          <select
+            id="iw-gender"
+            value={gender}
+            onChange={(e) => setGender(e.target.value as "female" | "male")}
+            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          >
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => setHeightCm("")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-3.5 py-1.5 text-xs font-medium text-[#17251E] hover:bg-[#0B3D2E]/5"
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          Reset
+        </button>
+      </div>
+
+      {isValid ? (
+        <div className="rounded-2xl border border-[#0B3D2E]/15 bg-white p-5 space-y-4 shadow-xs">
+          <div className="rounded-xl bg-[#F8F7F1] p-4">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#17251E]/60">
+              Estimated Healthy Adult Weight Range (BMI 18.5 – 24.9)
+            </p>
+            <p className="mt-1 font-serif text-3xl font-semibold text-[#0B3D2E]">
+              {minHealthy.toFixed(1)} kg – {maxHealthy.toFixed(1)} kg
+            </p>
+          </div>
+
+          <p className="text-xs leading-relaxed text-[#17251E]/70">
+            There is no single perfect weight for everyone. A healthy weight depends on
+            muscle mass, body frame, age, and overall wellness habits rather than one
+            fixed number.
+          </p>
+
+          <div className="pt-2 border-t border-[#0B3D2E]/10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-medium text-[#0B3D2E]">
+              Work towards your personal goals sustainably
+            </span>
+            <BookConsultationButton
+              label="Book Consultation"
+              variant="primary"
+              size="sm"
+            />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
