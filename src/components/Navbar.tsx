@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { BookConsultationButton } from "./BookConsultationButton";
@@ -19,6 +20,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,7 +39,7 @@ export function Navbar() {
           : "bg-[#F8F7F1]/85 backdrop-blur-sm border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
         <BrandLogo variant="dark" showTagline />
 
         <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
@@ -47,7 +49,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 active:scale-95 ${
                   active
                     ? "bg-[#0B3D2E]/8 text-[#0B3D2E]"
                     : "text-[#17251E]/80 hover:text-[#0B3D2E] hover:bg-[#0B3D2E]/5"
@@ -75,46 +77,60 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0B3D2E]/15 bg-white text-[#0B3D2E] transition hover:bg-[#0B3D2E]/5 lg:hidden"
+          className="hwn-btn-interactive inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0B3D2E]/20 bg-white text-[#0B3D2E] hover:bg-[#0B3D2E]/5 lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? (
+            <X className="h-5 w-5 transition-transform duration-200 rotate-90" />
+          ) : (
+            <Menu className="h-5 w-5 transition-transform duration-200" />
+          )}
         </button>
       </div>
 
-      {mobileOpen ? (
-        <div
-          id="mobile-navigation"
-          className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] px-4 pb-6 pt-4 shadow-md lg:hidden"
-        >
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1.5">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                    active
-                      ? "bg-[#0B3D2E] text-white"
-                      : "text-[#17251E] hover:bg-[#0B3D2E]/8"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="mt-4 pt-4 border-t border-[#0B3D2E]/10">
-            <BookConsultationButton
-              label="Book Free Consultation"
-              variant="lime"
-              size="lg"
-              className="w-full"
-            />
-          </div>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            id="mobile-navigation"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] px-4 pb-6 pt-3 shadow-lg lg:hidden"
+          >
+            <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1.5">
+              {NAV_LINKS.map((link) => {
+                const active = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-all duration-200 active:scale-[0.98] ${
+                      active
+                        ? "bg-[#0B3D2E] text-white shadow-md"
+                        : "bg-white text-[#17251E] border border-[#0B3D2E]/10 shadow-sm hover:bg-[#0B3D2E]/8"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {active ? (
+                      <span className="h-2 w-2 rounded-full bg-[#8CF665]" />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="mt-4 pt-4 border-t border-[#0B3D2E]/10">
+              <BookConsultationButton
+                label="Book Free Consultation"
+                variant="lime"
+                size="lg"
+                shakeLoop
+                className="w-full"
+              />
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

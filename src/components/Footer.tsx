@@ -21,7 +21,7 @@ const LEGAL_LINKS = [
 export function Footer() {
   return (
     <footer className="bg-[#073B2C] text-[#F8F7F1] border-t border-[#C8A44D]/25">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
@@ -35,45 +35,47 @@ export function Footer() {
               label="Book Free Consultation"
               variant="lime"
               size="md"
+              className="w-full sm:w-auto"
             />
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
-              Quick Links
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {QUICK_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[#F8F7F1]/80 transition-colors hover:text-[#8CF665]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Quick Links & Services side-by-side on mobile phones */}
+          <div className="grid grid-cols-2 gap-8 md:contents">
+            <div className="lg:col-span-2">
+              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
+                Quick Links
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {QUICK_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-block py-0.5 text-[#F8F7F1]/80 transition-all duration-200 hover:translate-x-0.5 hover:text-[#8CF665]"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Services */}
-          <div className="lg:col-span-3">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
-              Services
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {WELLNESS_SERVICES.map((service) => (
-                <li key={service.id}>
-                  <Link
-                    href={`/services#${service.slug}`}
-                    className="text-[#F8F7F1]/80 transition-colors hover:text-[#8CF665]"
-                  >
-                    {service.shortTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="lg:col-span-3">
+              <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
+                Services
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {WELLNESS_SERVICES.map((service) => (
+                  <li key={service.id}>
+                    <Link
+                      href={`/services#${service.slug}`}
+                      className="inline-block py-0.5 text-[#F8F7F1]/80 transition-all duration-200 hover:translate-x-0.5 hover:text-[#8CF665]"
+                    >
+                      {service.shortTitle}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact & Legal */}
@@ -107,12 +109,12 @@ export function Footer() {
                     <span>{BRAND.email}</span>
                   </a>
                 </li>
-                <li className="flex items-center gap-3 pt-1">
+                <li className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href={BRAND.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#8CF665] hover:text-[#8CF665]"
+                    className="hwn-btn-interactive inline-flex min-h-[38px] items-center rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium text-white hover:border-[#8CF665] hover:text-[#8CF665]"
                   >
                     Instagram
                   </a>
@@ -120,7 +122,7 @@ export function Footer() {
                     href={BRAND.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-[#8CF665] hover:text-[#8CF665]"
+                    className="hwn-btn-interactive inline-flex min-h-[38px] items-center rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium text-white hover:border-[#8CF665] hover:text-[#8CF665]"
                   >
                     Facebook
                   </a>
@@ -148,7 +150,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-7 text-xs text-[#F8F7F1]/75 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-7 text-center text-xs text-[#F8F7F1]/75 sm:mt-12 sm:flex-row sm:text-left">
           <p>© 2026 {BRAND.name}. All Rights Reserved.</p>
           <p>
             Designed &amp; Developed by{" "}

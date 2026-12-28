@@ -36,7 +36,7 @@ export default function ContactPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
                 Get in Touch
               </p>
-              <h1 className="font-serif text-4xl font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
+              <h1 className="font-serif text-[2.05rem] font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
                 Connect with {BRAND.shortCoachName}
               </h1>
               <p className="text-base leading-relaxed text-[#17251E]/80">
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 submit your details using the consultation enquiry form.
               </p>
 
-              <div className="rounded-3xl border border-[#0B3D2E]/12 bg-white p-6 space-y-5 shadow-xs">
+              <div className="hwn-card-shadow rounded-3xl border border-[#0B3D2E]/15 bg-white p-6 space-y-5">
                 <div>
                   <p className="font-serif text-xl font-semibold text-[#0B3D2E]">
                     {BRAND.coachName}
@@ -105,7 +105,7 @@ export default function ContactPage() {
                     href={BRAND.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-[#0B3D2E]/20 px-4 py-2 text-xs font-medium text-[#0B3D2E] transition-colors hover:bg-[#0B3D2E] hover:text-white"
+                    className="hwn-btn-interactive inline-flex min-h-[40px] items-center rounded-full border border-[#0B3D2E]/20 bg-white px-4 py-2 text-xs font-medium text-[#0B3D2E] hover:bg-[#0B3D2E] hover:text-white"
                   >
                     Instagram
                   </a>
@@ -113,7 +113,7 @@ export default function ContactPage() {
                     href={BRAND.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-[#0B3D2E]/20 px-4 py-2 text-xs font-medium text-[#0B3D2E] transition-colors hover:bg-[#0B3D2E] hover:text-white"
+                    className="hwn-btn-interactive inline-flex min-h-[40px] items-center rounded-full border border-[#0B3D2E]/20 bg-white px-4 py-2 text-xs font-medium text-[#0B3D2E] hover:bg-[#0B3D2E] hover:text-white"
                   >
                     Facebook
                   </a>
@@ -122,7 +122,7 @@ export default function ContactPage() {
                       href={BRAND.googleBusinessProfileUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-[#0B3D2E]/20 px-4 py-2 text-xs font-medium text-[#0B3D2E] transition-colors hover:bg-[#0B3D2E] hover:text-white"
+                      className="hwn-btn-interactive inline-flex min-h-[40px] items-center rounded-full border border-[#0B3D2E]/20 bg-white px-4 py-2 text-xs font-medium text-[#0B3D2E] hover:bg-[#0B3D2E] hover:text-white"
                     >
                       Google Profile
                     </a>

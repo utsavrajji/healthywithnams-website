@@ -40,28 +40,27 @@ export default function AboutPage() {
       />
 
       {/* 1. ABOUT NAMRATA HERO */}
-      <section className="border-b border-[#0B3D2E]/10 bg-[#F8F7F1] pt-10 pb-16 sm:pt-14 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-[#0B3D2E]/10 bg-[#F8F7F1] pt-4 pb-10 sm:pt-14 sm:pb-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
 
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+          <div className="grid grid-cols-12 items-center gap-x-3 gap-y-4 sm:gap-10 lg:gap-12">
+            <div className="col-span-7 lg:col-span-7 space-y-2.5 sm:space-y-6">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8A44D]">
                 About {BRAND.name}
               </p>
-              <h1 className="font-serif text-4xl font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
+              <h1 className="font-serif text-[1.35rem] font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
                 {BRAND.coachName}
               </h1>
-              <p className="text-lg font-medium text-[#17251E]/85">
+              <p className="text-[11px] sm:text-lg font-medium text-[#17251E]/85">
                 {BRAND.category} • {BRAND.experienceLabel}
               </p>
-              <p className="text-base leading-relaxed text-[#17251E]/80">
+              <p className="text-[11px] sm:text-base leading-relaxed text-[#17251E]/80">
                 Welcome to {BRAND.name}. Based in {BRAND.location}, Namrata
-                Dhananjay Rathod is dedicated to helping individuals build practical,
-                sustainable habits for weight management, everyday fitness, and a
-                balanced lifestyle.
+                Dhananjay Rathod helps individuals build practical, sustainable
+                habits for weight management, fitness, and a balanced lifestyle.
               </p>
-              <div className="flex flex-wrap items-center gap-4 text-sm text-[#0B3D2E]">
+              <div className="hidden sm:flex flex-wrap items-center gap-4 text-sm text-[#0B3D2E]">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-4 py-2 font-medium">
                   <MapPin className="h-4 w-4 text-[#C8A44D]" aria-hidden="true" />
                   {BRAND.location}
@@ -71,24 +70,26 @@ export default function AboutPage() {
                   {BRAND.experienceLabel}
                 </span>
               </div>
-              <div className="pt-2">
+              <div className="pt-1 sm:pt-2">
                 <BookConsultationButton
-                  label="Book Consultation with Namrata"
+                  label="Book Consultation"
                   variant="primary"
-                  size="lg"
+                  size="md"
+                  shakeLoop
+                  className="!min-h-[38px] sm:!min-h-[48px] !px-3.5 sm:!px-7 !py-2 sm:!py-3.5 !text-[11px] sm:!text-base"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-[#0B3D2E]/15 bg-white shadow-md">
+            <div className="col-span-5 lg:col-span-5">
+              <div className="relative mx-auto max-w-md overflow-hidden rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-white shadow-md">
                 <Image
                   src={IMAGES.blazerPortrait}
                   alt={`${BRAND.coachName} in navy blazer — ${BRAND.name}`}
                   width={832}
                   height={1248}
                   priority
-                  sizes="(max-width: 1024px) 92vw, 38vw"
+                  sizes="(max-width: 640px) 40vw, (max-width: 1024px) 42vw, 38vw"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
@@ -98,51 +99,47 @@ export default function AboutPage() {
       </section>
 
       {/* 2. HER WELLNESS JOURNEY & 3. FIVE YEARS OF EXPERIENCE */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-[#0B3D2E]/12 bg-[#F8F7F1] shadow-sm">
+      <section className="bg-white py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-12 items-center gap-x-3 gap-y-5 sm:gap-12">
+            <div className="col-span-5 lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/12 bg-[#F8F7F1] shadow-sm">
                 <Image
                   src={IMAGES.outdoorPortrait}
                   alt={`${BRAND.coachName} outdoor portrait`}
                   width={960}
                   height={1280}
-                  sizes="(max-width: 1024px) 90vw, 38vw"
+                  sizes="(max-width: 640px) 40vw, 38vw"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-10">
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+            <div className="col-span-7 lg:col-span-7 space-y-3 sm:space-y-8">
+              <div className="space-y-1.5 sm:space-y-4">
+                <p className="text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8A44D]">
                   Her Wellness Journey
                 </p>
-                <h2 className="font-serif text-3xl font-semibold text-[#0B3D2E]">
+                <h2 className="font-serif text-base sm:text-3xl font-semibold text-[#0B3D2E]">
                   More Than Just Numbers on a Scale
                 </h2>
-                <p className="text-base leading-relaxed text-[#17251E]/80">
+                <p className="text-[11px] sm:text-base leading-relaxed text-[#17251E]/80">
                   Namrata founded {BRAND.name} with a clear belief: real wellness is
                   built through daily consistency, mindful choices, and personal
-                  support—not temporary extremes. Her coaching centers on helping
-                  everyday people feel stronger, more energetic, and more confident
-                  in their own routines.
+                  support—not temporary extremes.
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-7 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0B3D2E]">
+              <div className="hwn-card-shadow rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-[#F8F7F1] p-3.5 sm:p-7 space-y-1.5 sm:space-y-3">
+                <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#0B3D2E]">
                   Five Years of Experience
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
+                <h3 className="font-serif text-sm sm:text-2xl font-semibold text-[#0B3D2E]">
                   5 Years of Personal Wellness &amp; Fitness Coaching
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[#17251E]/80">
-                  Over the past five years, Namrata has guided individuals across
-                  weight loss, healthy weight gain, fitness improvement, and overall
-                  lifestyle habits—supporting clients with patience, encouragement,
-                  and realistic everyday structure.
+                <p className="text-[10.5px] sm:text-base leading-relaxed text-[#17251E]/80">
+                  Guiding clients across weight loss, healthy weight gain, fitness
+                  improvement, and realistic everyday habits.
                 </p>
               </div>
             </div>
@@ -151,27 +148,27 @@ export default function AboutPage() {
       </section>
 
       {/* 4. COACHING PHILOSOPHY */}
-      <section className="border-y border-[#0B3D2E]/10 bg-[#073B2C] py-16 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3 mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8CF665]">
+      <section className="border-y border-[#0B3D2E]/10 bg-[#073B2C] py-10 text-white sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-2 sm:space-y-3 mb-6 sm:mb-10">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8CF665]">
               Coaching Philosophy
             </p>
-            <h2 className="font-serif text-3xl font-semibold sm:text-4xl">
+            <h2 className="font-serif text-xl sm:text-4xl font-semibold">
               Small Changes. Healthier Habits. Better Living.
             </h2>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-6 lg:grid-cols-4">
             {WELLNESS_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-white/12 bg-[#0B3D2E] p-6"
+                className="hwn-card-shadow-dark rounded-2xl border border-white/15 bg-[#0B3D2E] p-3.5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8CF665]/45"
               >
-                <span className="font-serif text-lg text-[#C8A44D]">{pillar.step}</span>
-                <h3 className="mt-3 font-serif text-xl font-semibold text-white">
+                <span className="font-serif text-sm sm:text-lg text-[#C8A44D]">{pillar.step}</span>
+                <h3 className="mt-2 sm:mt-3 font-serif text-sm sm:text-xl font-semibold text-white">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#F8F7F1]/80">
+                <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm leading-relaxed text-[#F8F7F1]/80">
                   {pillar.description}
                 </p>
               </div>
@@ -181,42 +178,42 @@ export default function AboutPage() {
       </section>
 
       {/* 5. AREAS OF EXPERTISE */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
+      <section className="bg-white py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between gap-4 mb-6 sm:mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
                 Areas of Expertise
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B3D2E]">
+              <h2 className="mt-1 sm:mt-2 font-serif text-xl sm:text-3xl font-semibold text-[#0B3D2E]">
                 Core Coaching Focus Areas
               </h2>
             </div>
             <Link
               href="/services"
-              className="text-sm font-medium text-[#0B3D2E] underline underline-offset-4 hover:text-[#073B2C]"
+              className="shrink-0 text-xs sm:text-sm font-medium text-[#0B3D2E] underline underline-offset-4 hover:text-[#073B2C]"
             >
-              View full service details
+              View services
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-6">
             {WELLNESS_SERVICES.map((service) => (
               <div
                 key={service.id}
-                className="rounded-2xl border border-[#0B3D2E]/12 bg-[#F8F7F1]/70 p-7 space-y-3"
+                className="hwn-card-shadow rounded-2xl border border-[#0B3D2E]/15 bg-[#F8F7F1]/70 p-3.5 sm:p-7 space-y-2 sm:space-y-3 transition-all duration-300 hover:-translate-y-1"
               >
-                <h3 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
+                <h3 className="font-serif text-sm sm:text-2xl font-semibold text-[#0B3D2E]">
                   {service.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#17251E]/80">
+                <p className="text-[11px] sm:text-sm leading-relaxed text-[#17251E]/80">
                   {service.fullDescription}
                 </p>
-                <ul className="pt-2 space-y-2 text-sm text-[#17251E]/80">
+                <ul className="pt-1 sm:pt-2 space-y-1.5 sm:space-y-2 text-[10.5px] sm:text-sm text-[#17251E]/80">
                   {service.focusAreas.map((area) => (
-                    <li key={area} className="flex items-center gap-2">
+                    <li key={area} className="flex items-start gap-1.5 sm:gap-2">
                       <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-[#0B3D2E]"
+                        className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#0B3D2E]"
                         aria-hidden="true"
                       />
                       <span>{area}</span>
@@ -230,24 +227,24 @@ export default function AboutPage() {
       </section>
 
       {/* 6. PERSONAL GALLERY & RECOGNITION */}
-      <section className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3 mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+      <section className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-2 sm:space-y-3 mb-6 sm:mb-10">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
               Personal Gallery &amp; Milestones
             </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#0B3D2E] sm:text-4xl">
+            <h2 className="font-serif text-xl sm:text-4xl font-semibold text-[#0B3D2E]">
               Personal Gallery
             </h2>
-            <p className="text-base text-[#17251E]/75">
+            <p className="text-xs sm:text-base text-[#17251E]/75">
               Moments from Namrata’s wellness brand, personal portraits, and
               community pageant participation at Vishwasundari 2026 by The Royal
               Group.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-6 lg:grid-cols-4">
+            <figure className="hwn-card-shadow overflow-hidden rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.blazerPortrait}
                 alt="Namrata Rathod professional coaching portrait"
@@ -255,12 +252,12 @@ export default function AboutPage() {
                 height={1248}
                 className="aspect-[3/4] w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs font-medium text-[#17251E]/80">
+              <figcaption className="p-2.5 sm:p-4 text-[10px] sm:text-xs font-medium text-[#17251E]/80">
                 Professional Wellness Coach Portrait — {BRAND.name}
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+            <figure className="hwn-card-shadow overflow-hidden rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.outdoorPortrait}
                 alt="Namrata Rathod outdoor portrait"
@@ -268,12 +265,12 @@ export default function AboutPage() {
                 height={1280}
                 className="aspect-[3/4] w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs font-medium text-[#17251E]/80">
+              <figcaption className="p-2.5 sm:p-4 text-[10px] sm:text-xs font-medium text-[#17251E]/80">
                 Outdoor Personal Portrait — {BRAND.shortCoachName}
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+            <figure className="hwn-card-shadow overflow-hidden rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.pageantPoster}
                 alt="Namrata Rathod featured in Vishwasundari 2026 by The Royal Group"
@@ -281,12 +278,12 @@ export default function AboutPage() {
                 height={1280}
                 className="aspect-[3/4] w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs font-medium text-[#17251E]/80">
-                Vishwasundari 2026 — Featured Event Poster (The Royal Group)
+              <figcaption className="p-2.5 sm:p-4 text-[10px] sm:text-xs font-medium text-[#17251E]/80">
+                Vishwasundari 2026 — Featured Poster (The Royal Group)
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+            <figure className="hwn-card-shadow overflow-hidden rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.pageantPortrait}
                 alt="Namrata Rathod wearing pageant crown and sash at Vishwasundari 2026"
@@ -294,26 +291,26 @@ export default function AboutPage() {
                 height={1280}
                 className="aspect-[3/4] w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs font-medium text-[#17251E]/80">
+              <figcaption className="p-2.5 sm:p-4 text-[10px] sm:text-xs font-medium text-[#17251E]/80">
                 Vishwasundari 2026 — Pageant Portrait
               </figcaption>
             </figure>
           </div>
 
           {/* Official Brand Mark Showcase */}
-          <div className="mt-10 rounded-3xl border border-[#0B3D2E]/12 bg-white p-6 sm:p-8 flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="max-w-lg space-y-2 text-center md:text-left">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+          <div className="hwn-card-shadow mt-6 sm:mt-10 rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-white p-4 sm:p-8 flex items-center justify-between gap-4 sm:gap-6">
+            <div className="max-w-lg space-y-1 sm:space-y-2 text-left">
+              <p className="text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
                 Official Brand Identity
               </p>
-              <h3 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
+              <h3 className="font-serif text-base sm:text-2xl font-semibold text-[#0B3D2E]">
                 {BRAND.name}
               </h3>
-              <p className="text-sm text-[#17251E]/75">
+              <p className="text-[11px] sm:text-sm text-[#17251E]/75">
                 {BRAND.tagline} — {BRAND.secondaryMessage}
               </p>
             </div>
-            <div className="w-full max-w-xs">
+            <div className="w-28 sm:w-full sm:max-w-xs shrink-0">
               <Image
                 src={IMAGES.logoFull}
                 alt={`${BRAND.name} official logo — ${BRAND.coachName}`}
@@ -343,6 +340,7 @@ export default function AboutPage() {
             label="Book Free Consultation"
             variant="primary"
             size="lg"
+            className="w-full sm:w-auto"
           />
         </div>
       </section>
@@ -353,7 +351,7 @@ export default function AboutPage() {
         className="border-t border-[#0B3D2E]/12 bg-[#F8F7F1] py-14 sm:py-16"
       >
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#0B3D2E]/12 bg-white p-7 shadow-xs sm:p-10">
+          <div className="hwn-card-shadow rounded-3xl border border-[#0B3D2E]/15 bg-white p-7 sm:p-10">
             <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
               <div className="space-y-3 max-w-2xl">
                 <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#C8A44D]">
@@ -389,7 +387,7 @@ export default function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${BRAND.partner.name} website`}
-                className="group inline-flex shrink-0 items-center gap-3 rounded-2xl border border-[#0B3D2E]/15 bg-[#073B2C] px-6 py-4 text-white shadow-sm transition-all hover:bg-[#0B3D2E] hover:shadow-md"
+                className="group hwn-btn-interactive inline-flex w-full md:w-auto shrink-0 items-center justify-between md:justify-start gap-3 rounded-2xl border border-[#0B3D2E]/15 bg-[#073B2C] px-6 py-4 text-white shadow-sm hover:bg-[#0B3D2E] hover:shadow-md"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C8A44D]/20 font-serif text-lg font-bold text-[#C8A44D]">
                   R

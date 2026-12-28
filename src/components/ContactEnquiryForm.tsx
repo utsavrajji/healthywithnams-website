@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle } from "lucide-react";
 import { BRAND, WELLNESS_SERVICES, getWhatsAppUrl } from "@/lib/brand";
 
 interface FormDataState {
@@ -24,7 +24,12 @@ export function ContactEnquiryForm() {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [preparedData, setPreparedData] = useState<FormDataState | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState<{
+    data: FormDataState;
+    emailSent: boolean;
+    notice: string;
+  } | null>(null);
 
   const validate = (data: FormDataState): FormErrors => {
     const next: FormErrors = {};
@@ -48,14 +53,52 @@ export function ContactEnquiryForm() {
     return next;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate(form);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
       return;
     }
-    setPreparedData({ ...form });
+
+    const waUrl = getWhatsAppUrl(buildCustomWhatsAppMessage(form));
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify(form),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (res.ok && json.ok) {
+        setSubmitResult({
+          data: { ...form },
+          emailSent: true,
+          notice: `Thank you, ${form.fullName.trim()}. Your enquiry email has been sent directly to ${BRAND.shortCoachName} (${BRAND.email}). You can also continue the conversation on WhatsApp below.`,
+        });
+      } else {
+        setSubmitResult({
+          data: { ...form },
+          emailSent: false,
+          notice:
+            json.error ||
+            "Your enquiry is validated and ready, though SMTP email credentials are not configured yet. Please tap below to send directly via WhatsApp or your email app.",
+        });
+      }
+    } catch {
+      setSubmitResult({
+        data: { ...form },
+        emailSent: false,
+        notice:
+          "Could not reach the email server right now. Please tap below to send your enquiry straight to Namrata on WhatsApp or via your email app.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const buildCustomWhatsAppMessage = (data: FormDataState) =>
@@ -76,67 +119,68 @@ export function ContactEnquiryForm() {
     return `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
   };
 
-  if (preparedData) {
+  if (submitResult) {
+    const { data, emailSent, notice } = submitResult;
     return (
-      <div className="rounded-3xl border border-[#0B3D2E]/20 bg-white p-7 shadow-sm sm:p-8 space-y-5">
+      <div className="hwn-card-shadow rounded-3xl border border-[#0B3D2E]/20 bg-white p-5 sm:p-8 space-y-5">
         <div className="flex items-start gap-3">
           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8CF665]/35 text-[#073B2C]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
-              Your Enquiry Is Ready to Send
+            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0B3D2E]">
+              {emailSent
+                ? "Consultation Email Sent Successfully"
+                : "Your Enquiry Is Ready to Send"}
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-[#17251E]/75">
-              Thank you, {preparedData.fullName.trim()}. Because this portfolio site
-              connects directly without an automated email server, please tap below to
-              send your details straight to Namrata on WhatsApp or via your email app.
+              {notice}
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[#F8F7F1] p-4 text-sm text-[#17251E] space-y-1.5 border border-[#0B3D2E]/10">
+        <div className="rounded-2xl bg-[#F8F7F1] p-4 text-sm text-[#17251E] space-y-1.5 border border-[#0B3D2E]/10 break-words">
           <p>
             <strong className="font-medium text-[#0B3D2E]">Name:</strong>{" "}
-            {preparedData.fullName.trim()}
+            {data.fullName.trim()}
           </p>
           <p>
             <strong className="font-medium text-[#0B3D2E]">WhatsApp:</strong>{" "}
-            {preparedData.whatsapp.trim()}
+            {data.whatsapp.trim()}
           </p>
           <p>
             <strong className="font-medium text-[#0B3D2E]">Email:</strong>{" "}
-            {preparedData.email.trim()}
+            {data.email.trim()}
           </p>
           <p>
             <strong className="font-medium text-[#0B3D2E]">Goal:</strong>{" "}
-            {preparedData.goal}
+            {data.goal}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <a
-            href={getWhatsAppUrl(buildCustomWhatsAppMessage(preparedData))}
+            href={getWhatsAppUrl(buildCustomWhatsAppMessage(data))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0B3D2E] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#073B2C]"
+            className="hwn-btn-interactive inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0B3D2E] px-6 py-3.5 text-sm font-medium text-white hover:bg-[#073B2C]"
           >
             <MessageCircle className="h-4 w-4 text-[#8CF665]" aria-hidden="true" />
-            Continue on WhatsApp
+            <span>Continue on WhatsApp</span>
           </a>
           <a
-            href={buildMailtoHref(preparedData)}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D2E]/25 bg-white px-5 py-3.5 text-sm font-medium text-[#0B3D2E] transition-colors hover:bg-[#F8F7F1]"
+            href={buildMailtoHref(data)}
+            className="hwn-btn-interactive inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0B3D2E]/25 bg-white px-5 py-3.5 text-sm font-medium text-[#0B3D2E] hover:bg-[#F8F7F1]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            Open Email App
+            <span>Open Email App</span>
           </a>
         </div>
 
         <button
           type="button"
-          onClick={() => setPreparedData(null)}
-          className="text-xs font-medium text-[#0B3D2E]/80 underline underline-offset-4 hover:text-[#0B3D2E]"
+          onClick={() => setSubmitResult(null)}
+          className="hwn-btn-interactive inline-flex min-h-[36px] items-center rounded-full border border-[#0B3D2E]/20 bg-white px-4 py-1.5 text-xs font-medium text-[#0B3D2E] hover:bg-[#F8F7F1]"
         >
           Edit enquiry details
         </button>
@@ -148,15 +192,15 @@ export function ContactEnquiryForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-[#0B3D2E]/12 bg-white p-6 shadow-sm sm:p-8 space-y-5"
+      className="hwn-card-shadow rounded-3xl border border-[#0B3D2E]/15 bg-white p-5 sm:p-8 space-y-5"
     >
       <div>
         <h2 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
           Send a Consultation Enquiry
         </h2>
         <p className="mt-1 text-sm text-[#17251E]/75">
-          Share your wellness goal below and continue directly with{" "}
-          {BRAND.shortCoachName} on WhatsApp or email.
+          Share your wellness goal below to send an email directly to{" "}
+          {BRAND.shortCoachName} and continue on WhatsApp.
         </p>
       </div>
 
@@ -172,7 +216,7 @@ export function ContactEnquiryForm() {
           placeholder="Your full name"
           value={form.fullName}
           onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
         />
         {errors.fullName ? (
           <p className="mt-1 text-xs text-rose-700">{errors.fullName}</p>
@@ -191,11 +235,12 @@ export function ContactEnquiryForm() {
             id="contact-whatsapp"
             name="whatsapp"
             type="tel"
+            inputMode="tel"
             required
             placeholder="+91 98XXXXXXXX"
             value={form.whatsapp}
             onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
-            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+            className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
           />
           {errors.whatsapp ? (
             <p className="mt-1 text-xs text-rose-700">{errors.whatsapp}</p>
@@ -210,11 +255,12 @@ export function ContactEnquiryForm() {
             id="contact-email"
             name="email"
             type="email"
+            inputMode="email"
             required
             placeholder="you@example.com"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+            className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
           />
           {errors.email ? (
             <p className="mt-1 text-xs text-rose-700">{errors.email}</p>
@@ -231,7 +277,7 @@ export function ContactEnquiryForm() {
           name="goal"
           value={form.goal}
           onChange={(e) => setForm({ ...form, goal: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
         >
           {WELLNESS_SERVICES.map((service) => (
             <option key={service.id} value={service.title}>
@@ -256,7 +302,7 @@ export function ContactEnquiryForm() {
           placeholder="Tell Namrata a bit about your current routine or wellness goals..."
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
+          className="mt-1.5 w-full rounded-xl border border-[#0B3D2E]/20 bg-[#F8F7F1]/50 px-4 py-3 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
         />
         {errors.message ? (
           <p className="mt-1 text-xs text-rose-700">{errors.message}</p>
@@ -265,9 +311,20 @@ export function ContactEnquiryForm() {
 
       <button
         type="submit"
-        className="w-full rounded-full bg-[#0B3D2E] px-6 py-3.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#073B2C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8CF665]"
+        disabled={submitting}
+        className="group hwn-btn-interactive inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0B3D2E] px-6 py-3.5 text-sm font-medium text-white hover:bg-[#073B2C] disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8CF665]"
       >
-        Prepare Consultation Enquiry
+        {submitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <span>Sending Consultation Enquiry...</span>
+          </>
+        ) : (
+          <>
+            <span>Send Consultation Enquiry</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+          </>
+        )}
       </button>
     </form>
   );

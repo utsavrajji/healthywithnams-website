@@ -23,10 +23,128 @@
     font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, .font-editorial {
+  h1,
+  h2,
+  h3,
+  .font-editorial {
     font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+@keyframes hwnPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes hwnShakeLoop {
+
+  0%,
+  68%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  72% {
+    transform: translate3d(-4px, 0, 0) rotate(-1.2deg);
+  }
+
+  76% {
+    transform: translate3d(4px, 0, 0) rotate(1.2deg);
+  }
+
+  80% {
+    transform: translate3d(-4px, 0, 0) rotate(-1deg);
+  }
+
+  84% {
+    transform: translate3d(3px, 0, 0) rotate(0.8deg);
+  }
+
+  88% {
+    transform: translate3d(-2px, 0, 0) rotate(-0.4deg);
+  }
+
+  92% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@layer components {
+  .hwn-card-shadow {
+    box-shadow: 0 10px 28px -10px rgba(11, 61, 46, 0.16),
+      0 2px 8px -2px rgba(11, 61, 46, 0.06);
+  }
+
+  .hwn-card-shadow-dark {
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.38),
+      0 2px 10px -2px rgba(0, 0, 0, 0.22);
+  }
+
+  .hwn-btn-interactive {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px -5px rgba(11, 61, 46, 0.32),
+      0 3px 8px -2px rgba(11, 61, 46, 0.18) !important;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      color 200ms ease;
+  }
+
+  .hwn-btn-interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 100%);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .hwn-btn-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -6px rgba(11, 61, 46, 0.42),
+      0 6px 12px -3px rgba(11, 61, 46, 0.22) !important;
+  }
+
+  .hwn-btn-interactive:hover::after {
+    transform: translateX(120%) skewX(-20deg);
+  }
+
+  .hwn-btn-interactive:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .hwn-wa-pulse {
+    animation: hwnPulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .hwn-btn-shake {
+    animation: hwnShakeLoop 2.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hwn-btn-shake:hover {
+    animation-play-state: paused;
   }
 }
 
@@ -34,9 +152,16 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hwn-btn-interactive::after {
+    display: none;
   }
 }

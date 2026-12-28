@@ -36,7 +36,7 @@ export default function SuccessStoriesPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
               Transformation Portfolio
             </p>
-            <h1 className="font-serif text-4xl font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
+            <h1 className="font-serif text-[2.05rem] font-semibold leading-tight text-[#0B3D2E] sm:text-5xl">
               Real Journeys. Inspiring Transformations.
             </h1>
             <p className="text-base leading-relaxed text-[#17251E]/80 sm:text-lg">
@@ -49,36 +49,37 @@ export default function SuccessStoriesPage() {
       </section>
 
       {/* Interactive Before & After Comparison */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <TransformationSlider showModeToggle />
+      <section className="bg-white py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-12 items-center gap-x-3 gap-y-5 sm:gap-12">
+            <div className="col-span-6 lg:col-span-6">
+              <TransformationSlider showModeToggle compactMobile />
             </div>
 
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+            <div className="col-span-6 lg:col-span-6 space-y-2.5 sm:space-y-6">
+              <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C8A44D]">
                 Featured Transformation
               </p>
-              <h2 className="font-serif text-3xl font-semibold text-[#0B3D2E]">
+              <h2 className="font-serif text-base sm:text-3xl font-semibold leading-tight text-[#0B3D2E]">
                 Before &amp; After Wellness Journey
               </h2>
-              <p className="text-base leading-relaxed text-[#17251E]/80">
+              <p className="text-[10.5px] sm:text-base leading-relaxed text-[#17251E]/80">
                 This authentic before-and-after comparison highlights how steady
                 lifestyle improvements and guided wellness habits support real-world
                 progress over time.
               </p>
-              <div className="rounded-2xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-5 text-sm leading-relaxed text-[#17251E]/75">
+              <div className="rounded-xl sm:rounded-2xl border border-[#0B3D2E]/15 bg-[#F8F7F1] p-2.5 sm:p-5 text-[10px] sm:text-sm leading-relaxed text-[#17251E]/75 shadow-sm">
                 <strong className="font-semibold text-[#0B3D2E]">
                   Transparency Note:
                 </strong>{" "}
-                Individual results may vary. Results depend on various personal and
-                lifestyle factors, consistency, and overall health context.
+                Individual results may vary based on personal and lifestyle factors.
               </div>
               <BookConsultationButton
-                label="Start Your Own Journey"
+                label="Start Journey"
                 variant="primary"
-                size="lg"
+                size="sm"
+                shakeLoop
+                className="w-full sm:w-auto !text-[10.5px] sm:!text-base sm:!px-7 sm:!py-3.5"
               />
             </div>
           </div>
@@ -86,19 +87,19 @@ export default function SuccessStoriesPage() {
       </section>
 
       {/* Responsive Visual Gallery */}
-      <section className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3 mb-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+      <section className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-2 sm:space-y-3 mb-6 sm:mb-10">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
               Visual Gallery
             </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#0B3D2E]">
+            <h2 className="font-serif text-xl sm:text-3xl font-semibold text-[#0B3D2E]">
               Coaching &amp; Community Highlights
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+          <div className="grid grid-cols-3 gap-2 sm:gap-6">
+            <figure className="hwn-card-shadow overflow-hidden rounded-xl sm:rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.transformationOriginal}
                 alt="Original before and after wellness transformation photograph"
@@ -106,12 +107,12 @@ export default function SuccessStoriesPage() {
                 height={1280}
                 className="aspect-square w-full object-cover"
               />
-              <figcaption className="p-4 text-xs text-[#17251E]/75">
-                Original Before &amp; After Transformation Comparison
+              <figcaption className="p-2 sm:p-4 text-[9.5px] sm:text-xs text-[#17251E]/75">
+                Before &amp; After Transformation
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+            <figure className="hwn-card-shadow overflow-hidden rounded-xl sm:rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.pageantPoster}
                 alt="Namrata Rathod featured in Vishwasundari 2026 by The Royal Group"
@@ -119,12 +120,12 @@ export default function SuccessStoriesPage() {
                 height={1280}
                 className="aspect-square w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs text-[#17251E]/75">
+              <figcaption className="p-2 sm:p-4 text-[9.5px] sm:text-xs text-[#17251E]/75">
                 Vishwasundari 2026 — The Royal Group
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#0B3D2E]/12 bg-white shadow-xs">
+            <figure className="hwn-card-shadow overflow-hidden rounded-xl sm:rounded-2xl border border-[#0B3D2E]/15 bg-white transition-transform duration-300 hover:-translate-y-1">
               <Image
                 src={IMAGES.outdoorPortrait}
                 alt="Namrata Rathod — Personal Wellness Coach in Pune"
@@ -132,7 +133,7 @@ export default function SuccessStoriesPage() {
                 height={1280}
                 className="aspect-square w-full object-cover object-top"
               />
-              <figcaption className="p-4 text-xs text-[#17251E]/75">
+              <figcaption className="p-2 sm:p-4 text-[9.5px] sm:text-xs text-[#17251E]/75">
                 {BRAND.coachName} — {BRAND.experienceLabel}
               </figcaption>
             </figure>
@@ -141,42 +142,43 @@ export default function SuccessStoriesPage() {
       </section>
 
       {/* Client Feedback & Optional Video Section Ready for Future Content */}
-      <section className="border-t border-[#0B3D2E]/10 bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-3xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-8 space-y-4">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B3D2E] text-[#8CF665]">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+      <section className="border-t border-[#0B3D2E]/10 bg-white py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-8">
+            <div className="hwn-card-shadow rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-[#F8F7F1] p-3.5 sm:p-8 space-y-2.5 sm:space-y-4">
+              <span className="inline-flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-[#0B3D2E] text-[#8CF665]">
+                <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
-              <h2 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
+              <h2 className="font-serif text-sm sm:text-2xl font-semibold text-[#0B3D2E]">
                 Client Feedback &amp; Stories
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#17251E]/80">
+              <p className="text-[11px] sm:text-base leading-relaxed text-[#17251E]/80">
                 To protect client privacy and uphold full authenticity, written
-                client feedback is published only with explicit permission. New
-                permissioned client stories will appear here soon.
+                client feedback is published only with explicit permission.
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-8 space-y-4">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B3D2E] text-[#8CF665]">
-                <Film className="h-5 w-5" aria-hidden="true" />
+            <div className="hwn-card-shadow rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-[#F8F7F1] p-3.5 sm:p-8 space-y-2.5 sm:space-y-4">
+              <span className="inline-flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl bg-[#0B3D2E] text-[#8CF665]">
+                <Film className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
-              <h2 className="font-serif text-2xl font-semibold text-[#0B3D2E]">
+              <h2 className="font-serif text-sm sm:text-2xl font-semibold text-[#0B3D2E]">
                 Video Testimonials (Upcoming)
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#17251E]/80">
+              <p className="text-[11px] sm:text-base leading-relaxed text-[#17251E]/80">
                 A dedicated space reserved for upcoming client video reflections
                 shared directly with {BRAND.name}.
               </p>
             </div>
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-12 text-center">
             <BookConsultationButton
               label="Book Consultation on WhatsApp"
               variant="primary"
               size="lg"
+              shakeLoop
+              className="w-full sm:w-auto"
             />
           </div>
         </div>
