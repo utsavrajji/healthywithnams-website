@@ -4,11 +4,9 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  CheckCircle2,
   Compass,
   HeartHandshake,
   MapPin,
-  ShieldCheck,
   Sparkles,
   Utensils,
   Activity,
@@ -30,6 +28,7 @@ import { MeetCoachSection } from "@/components/MeetCoachSection";
 import { OurServiceHighlights } from "@/components/OurServiceHighlights";
 import { FaqSection } from "@/components/FaqSection";
 import { GetInTouchSection } from "@/components/GetInTouchSection";
+import { CustomerTestimonialsShowcase } from "@/components/CustomerTestimonialsShowcase";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${BRAND.name} | Personal Wellness & Fitness Coach in Pune — ${BRAND.shortCoachName}`,
@@ -229,35 +228,43 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <MotionFadeIn>
             <div className="grid grid-cols-12 items-center gap-x-3 gap-y-5 sm:gap-10 lg:gap-12">
-              <div className="col-span-6 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end space-y-2.5 sm:space-y-5">
+              <div className="col-span-6 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end space-y-2.5 sm:space-y-4">
                 <p className="text-[9px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#C8A44D]">
-                  Transformation Stories
+                  Coach’s Personal Transformation
                 </p>
-                <h2 className="font-serif text-[1.15rem] font-semibold leading-tight text-[#0B3D2E] sm:text-4xl">
-                  Real Journeys. Inspiring Transformations.
+                <h2 className="font-serif text-[1.1rem] font-semibold leading-tight text-[#0B3D2E] sm:text-4xl">
+                  She Didn’t Just Lose Weight. She Rediscovered Herself.
                 </h2>
                 <p className="text-[10.5px] sm:text-base leading-relaxed text-[#17251E]/80">
-                  Every wellness journey is personal. Move the interactive slider
-                  to view a real transformation achieved through consistent habits.
+                  Meet {BRAND.shortCoachName} and discover the personal journey that
+                  inspired her passion for wellness coaching.
                 </p>
-                <ul className="space-y-1.5 sm:space-y-3 text-[10px] sm:text-sm text-[#17251E]/80">
-                  <li className="flex items-start gap-1.5 sm:gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#0B3D2E]"
-                      aria-hidden="true"
-                    />
-                    <span>Authentic before-and-after transformation photo</span>
-                  </li>
-                  <li className="flex items-start gap-1.5 sm:gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#0B3D2E]"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      Sustainable nutrition and consistent coaching support
-                    </span>
-                  </li>
-                </ul>
+
+                {/* Highlighted Starting Weight & Weight Loss */}
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-1">
+                  <div className="hwn-card-shadow rounded-xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-2.5 sm:p-3.5">
+                    <p className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#C8A44D]">
+                      Starting Weight
+                    </p>
+                    <p className="mt-0.5 font-serif text-xs sm:text-lg font-semibold text-[#0B3D2E]">
+                      90.4 KG
+                    </p>
+                  </div>
+                  <div className="hwn-card-shadow rounded-xl border border-[#0B3D2E]/12 bg-[#F8F7F1] p-2.5 sm:p-3.5">
+                    <p className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#C8A44D]">
+                      Weight Loss
+                    </p>
+                    <p className="mt-0.5 font-serif text-xs sm:text-lg font-semibold text-[#0B3D2E]">
+                      Approx. 20 KG
+                    </p>
+                  </div>
+                </div>
+
+                <p className="hidden sm:block text-sm leading-relaxed text-[#17251E]/75">
+                  Overcoming everyday physical discomfort and low energy through
+                  consistent nutrition and lifestyle habits transformed how Namrata
+                  moves, feels, and coaches others every day.
+                </p>
               </div>
 
               <div className="col-span-6 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
@@ -267,17 +274,18 @@ export default function HomePage() {
               <div className="col-span-12 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
                 <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                   <Link
-                    href="/success-stories"
-                    className="group hwn-btn-interactive inline-flex min-h-[40px] sm:min-h-[46px] w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#0B3D2E] px-3 py-2 sm:px-6 sm:py-3 text-[11px] sm:text-sm font-medium text-white hover:bg-[#073B2C] whitespace-nowrap"
+                    href="/my-transformation-journey"
+                    className="group hwn-btn-interactive inline-flex min-h-[40px] sm:min-h-[46px] w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#0B3D2E] px-2.5 py-2 sm:px-6 sm:py-3 text-[10px] sm:text-sm font-medium text-white hover:bg-[#073B2C] whitespace-nowrap"
                   >
-                    <span>View Success Stories</span>
+                    <span className="sm:hidden">Read My Story</span>
+                    <span className="hidden sm:inline">Read My Transformation Story</span>
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                   <BookConsultationButton
                     label="Book Consultation"
                     variant="outline"
                     size="sm"
-                    className="w-full sm:w-auto !min-h-[40px] sm:!min-h-[46px] !px-3 !py-2 sm:!px-5 sm:!py-2.5 !text-[11px] sm:!text-sm whitespace-nowrap"
+                    className="w-full sm:w-auto !min-h-[40px] sm:!min-h-[46px] !px-2.5 !py-2 sm:!px-5 sm:!py-2.5 !text-[10px] sm:!text-sm whitespace-nowrap"
                   />
                 </div>
               </div>
@@ -350,43 +358,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION H: TESTIMONIALS (Honest, Ready for Client-Approved Feedback) */}
-      <section className="border-t border-white/10 bg-[#073B2C] py-10 text-[#F8F7F1] sm:py-20">
-        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      {/* SECTION H: TESTIMONIALS & CLIENT RESULTS */}
+      <section
+        id="testimonials"
+        aria-labelledby="testimonials-heading"
+        className="border-t border-white/10 bg-[#073B2C] py-12 text-[#F8F7F1] sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <MotionFadeIn>
-            <div className="hwn-card-shadow-dark mx-auto max-w-3xl rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0B3D2E] p-5 text-center sm:p-12">
-              <span className="mx-auto inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-2xl bg-[#8CF665]/15 text-[#8CF665]">
-                <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-3.5 sm:mt-5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8CF665]">
-                Client Feedback &amp; Privacy
+            <div className="mx-auto max-w-2xl text-center space-y-2 sm:space-y-3">
+              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8CF665]">
+                Testimonials &amp; Results
               </p>
-              <h2 className="mt-1.5 sm:mt-2 font-serif text-xl sm:text-3xl font-semibold text-white">
-                Authentic Client Voices
+              <h2
+                id="testimonials-heading"
+                className="font-serif text-[1.35rem] font-semibold leading-tight text-white sm:text-4xl"
+              >
+                Real People. Real Wellness Journeys.
               </h2>
-              <p className="mt-2.5 sm:mt-3 text-xs sm:text-base leading-relaxed text-[#F8F7F1]/80">
-                {BRAND.name} shares only genuine client experiences and photography
-                with full client permission. Written client reflections are being
-                curated and will be featured here soon—without fabricated reviews or
-                unverified ratings.
+              <p className="text-[11px] sm:text-base leading-relaxed text-[#F8F7F1]/80">
+                Explore verified before-and-after transformations and real video
+                stories shared from our wellness community.
               </p>
-              <div className="mt-5 sm:mt-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-                <Link
-                  href="/success-stories"
-                  className="group hwn-btn-interactive inline-flex min-h-[40px] sm:min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-white/30 bg-[#073B2C] px-3 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-sm font-medium text-white hover:bg-white/10 whitespace-nowrap"
-                >
-                  <span>View Success Stories</span>
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                </Link>
-                <BookConsultationButton
-                  label="Start Your Journey"
-                  variant="lime"
-                  size="sm"
-                  className="w-full sm:w-auto !min-h-[40px] sm:!min-h-[44px] !px-3 !py-2 sm:!px-5 sm:!py-2.5 !text-[11px] sm:!text-sm whitespace-nowrap"
-                />
-              </div>
             </div>
           </MotionFadeIn>
+
+          <CustomerTestimonialsShowcase mode="preview" theme="dark" />
+
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+            <Link
+              href="/success-stories#customer-stories"
+              className="group hwn-btn-interactive inline-flex min-h-[42px] sm:min-h-[46px] w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-white/30 bg-[#0B3D2E] px-3 py-2 sm:px-6 sm:py-3 text-[10.5px] sm:text-sm font-medium text-white hover:bg-white/10 whitespace-nowrap"
+            >
+              <span>View All Results &amp; Videos</span>
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <BookConsultationButton
+              label="Book Consultation"
+              variant="lime"
+              size="sm"
+              shakeLoop
+              className="w-full sm:w-auto !min-h-[42px] sm:!min-h-[46px] !px-3 !py-2 sm:!px-6 sm:!py-3 !text-[10.5px] sm:!text-sm whitespace-nowrap"
+            />
+          </div>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   Award,
   CheckCircle2,
   ExternalLink,
@@ -141,6 +142,62 @@ export default function AboutPage() {
                   Guiding clients across weight loss, healthy weight gain, fitness
                   improvement, and realistic everyday habits.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY I BELIEVE IN HEALTHY LIVING */}
+      <section className="border-t border-[#0B3D2E]/10 bg-[#F8F7F1] py-10 sm:py-20">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="hwn-card-shadow rounded-2xl sm:rounded-3xl border border-[#0B3D2E]/15 bg-white p-4 sm:p-10">
+            <div className="grid grid-cols-12 items-center gap-x-3 gap-y-5 sm:gap-10">
+              <div className="col-span-7 lg:col-span-7 space-y-2.5 sm:space-y-4">
+                <p className="text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#C8A44D]">
+                  Personal Inspiration
+                </p>
+                <h2 className="font-serif text-lg sm:text-3xl font-semibold text-[#0B3D2E]">
+                  Why I Believe in Healthy Living
+                </h2>
+                <p className="text-[11px] sm:text-base leading-relaxed text-[#17251E]/80">
+                  Becoming a wellness coach began with my own personal wellness
+                  experience—starting at 90.4 KG and losing approximately 20 KG
+                  through patient nutrition and daily lifestyle habits.
+                </p>
+                <p className="hidden sm:block text-sm sm:text-base leading-relaxed text-[#17251E]/75">
+                  Combining that lived experience with five years of wellness coaching,
+                  a genuine passion for everyday nutrition, and a deep desire to help
+                  others work toward their own health goals, HEALTHYWITHNAMS exists to
+                  make healthy living approachable and supportive.
+                </p>
+                <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                  <Link
+                    href="/my-transformation-journey"
+                    className="group hwn-btn-interactive inline-flex min-h-[40px] sm:min-h-[46px] items-center justify-center gap-1.5 rounded-full bg-[#0B3D2E] px-4 py-2 sm:px-6 sm:py-3 text-[11px] sm:text-sm font-medium text-white hover:bg-[#073B2C]"
+                  >
+                    <span>Discover My Full Journey</span>
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                  <BookConsultationButton
+                    label="Book Consultation"
+                    variant="outline"
+                    size="sm"
+                    className="!min-h-[40px] sm:!min-h-[46px] !text-[11px] sm:!text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="col-span-5 lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-[#0B3D2E]/15 bg-[#F8F7F1] shadow-sm">
+                  <Image
+                    src={IMAGES.transformationOriginal}
+                    alt="Namrata Rathod personal before and after wellness transformation"
+                    width={1280}
+                    height={1280}
+                    className="aspect-square w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>

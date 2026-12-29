@@ -37,3 +37,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw supplied folder (organized copies live in public/testimonials/)
+/Testimonials image and video/

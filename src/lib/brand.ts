@@ -199,3 +199,135 @@ export const IMAGES = {
   transformationBefore: "/images/transformation-before.jpg",
   transformationAfter: "/images/transformation-after.jpg",
 } as const;
+
+export interface CustomerResultPhoto {
+  id: string;
+  src: string;
+  title: string;
+  subtitle: string;
+  alt: string;
+}
+
+export interface CustomerVideoStory {
+  id: string;
+  src: string;
+  name: string;
+  role: string;
+  summary: string;
+}
+
+export const CUSTOMER_RESULT_PHOTOS: CustomerResultPhoto[] = [
+  {
+    id: "result-01",
+    src: "/testimonials/images/result-01-khubi.jpg",
+    title: "Khubi",
+    subtitle: "Skin Transformation & 13 KGs Fat Loss",
+    alt: "Khubi before and after skin transformation and 13 kg fat loss result",
+  },
+  {
+    id: "result-02",
+    src: "/testimonials/images/result-02-meet.jpg",
+    title: "Meet",
+    subtitle: "Skin Transformation & 9 KGs Fat Loss",
+    alt: "Meet before and after skin transformation and 9 kg fat loss result",
+  },
+  {
+    id: "result-03",
+    src: "/testimonials/images/result-03.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 3",
+  },
+  {
+    id: "result-04",
+    src: "/testimonials/images/result-04.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 4",
+  },
+  {
+    id: "result-05",
+    src: "/testimonials/images/result-05.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 5",
+  },
+  {
+    id: "result-06",
+    src: "/testimonials/images/result-06.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 6",
+  },
+  {
+    id: "result-07",
+    src: "/testimonials/images/result-07.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 7",
+  },
+  {
+    id: "result-08",
+    src: "/testimonials/images/result-08.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 8",
+  },
+  {
+    id: "result-09",
+    src: "/testimonials/images/result-09.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 9",
+  },
+  {
+    id: "result-10",
+    src: "/testimonials/images/result-10.jpg",
+    title: "Before & After Result",
+    subtitle: "Wellness & Weight Management Journey",
+    alt: "Client before and after wellness transformation result 10",
+  },
+];
+
+export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
+  {
+    id: "video-01",
+    src: "/testimonials/videos/video-01-roshni.mp4",
+    name: "Roshni",
+    role: "Homemaker & Mother of 2",
+    summary:
+      "Shares her personal weight-loss journey, improved daily energy, and experience with everyday follow-ups.",
+  },
+  {
+    id: "video-02",
+    src: "/testimonials/videos/video-02-mother-chef.mp4",
+    name: "Mother & Chef",
+    role: "12 KG Weight Loss Story",
+    summary:
+      "Shares her personal 12 kg weight-loss experience along with her family’s fitness routine.",
+  },
+  {
+    id: "video-04",
+    src: "/testimonials/videos/video-04-khusboo.mp4",
+    name: "Khusboo",
+    role: "Working Professional in School",
+    summary:
+      "Shares how learning balanced eating habits supported her stamina, energy, and weight-loss journey.",
+  },
+  {
+    id: "video-03",
+    src: "/testimonials/videos/video-03-accounting.mp4",
+    name: "Accounting Professional",
+    role: "Mother of 2",
+    summary:
+      "Shares her personal wellness experience and lifestyle progress.",
+  },
+  {
+    id: "video-05",
+    src: "/testimonials/videos/video-05-geetaben.mp4",
+    name: "Geetaben",
+    role: "Cancer Survivor • Community Story",
+    summary:
+      "Shares her personal journey of building an active morning routine and staying consistent.",
+  },
+];

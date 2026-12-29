@@ -359,21 +359,22 @@ function BmiCalculatorPanel() {
 }
 
 function WaterCalculatorPanel() {
-  const [weightKg, setWeightKg] = useState("64");
+  const [weightKg, setWeightKg] = useState("60");
   const [activity, setActivity] = useState<"sedentary" | "moderate" | "active">(
-    "moderate"
+    "sedentary"
   );
 
   const w = parseFloat(weightKg);
   const weightError =
-    !weightKg || Number.isNaN(w) || w < 25 || w > 300
-      ? "Enter a valid body weight between 25 and 300 kg."
+    !weightKg || Number.isNaN(w) || w < 20 || w > 300
+      ? "Enter a valid body weight between 20 and 300 kg."
       : "";
   const isValid = !weightError;
 
+  const baseLiters = isValid ? w / 20 : 0;
   const extra =
-    activity === "sedentary" ? 0 : activity === "moderate" ? 0.35 : 0.7;
-  const liters = isValid ? w * 0.033 + extra : 0;
+    activity === "sedentary" ? 0 : activity === "moderate" ? 0.3 : 0.5;
+  const liters = isValid ? baseLiters + extra : 0;
   const glasses = isValid ? Math.round((liters * 1000) / 250) : 0;
 
   return (
@@ -390,9 +391,9 @@ function WaterCalculatorPanel() {
             id="water-weight"
             type="number"
             inputMode="decimal"
-            min={25}
+            min={20}
             max={300}
-            placeholder="e.g. 64"
+            placeholder="e.g. 60"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
             className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
@@ -416,9 +417,9 @@ function WaterCalculatorPanel() {
             }
             className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#0B3D2E]/20 bg-white px-4 py-2.5 text-base sm:text-sm text-[#17251E] focus:border-[#0B3D2E] focus:outline-none focus:ring-2 focus:ring-[#8CF665]/60"
           >
-            <option value="sedentary">Light / Sedentary</option>
-            <option value="moderate">Moderate Daily Activity</option>
-            <option value="active">Active / Regular Workouts</option>
+            <option value="sedentary">Standard / Light (1 L per 20 kg)</option>
+            <option value="moderate">Moderate Activity (+0.3 L)</option>
+            <option value="active">Active / Regular Workouts (+0.5 L)</option>
           </select>
         </div>
       </div>
@@ -428,7 +429,7 @@ function WaterCalculatorPanel() {
           type="button"
           onClick={() => {
             setWeightKg("");
-            setActivity("moderate");
+            setActivity("sedentary");
           }}
           className="hwn-btn-interactive inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#0B3D2E]/15 bg-white px-4 py-1.5 text-xs font-medium text-[#17251E] hover:bg-[#0B3D2E]/5"
         >
@@ -446,6 +447,9 @@ function WaterCalculatorPanel() {
               </p>
               <p className="mt-1 font-serif text-3xl font-semibold text-[#0B3D2E]">
                 {liters.toFixed(1)} Liters
+              </p>
+              <p className="mt-1 text-[11px] text-[#17251E]/65">
+                Formula: 1 L per 20 kg ({baseLiters.toFixed(1)} L base{extra > 0 ? ` + ${extra.toFixed(1)} L activity` : ""})
               </p>
             </div>
             <div className="rounded-xl bg-[#F8F7F1] p-4">
