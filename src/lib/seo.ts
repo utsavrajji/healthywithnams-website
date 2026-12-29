@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BRAND } from "./brand";
+import { BRAND, IMAGES } from "./brand";
 
 interface PageSeoOptions {
   title: string;
@@ -45,9 +45,9 @@ export function buildPageMetadata({
       type: "website",
       images: [
         {
-          url: `${BRAND.siteUrl}/images/namrata-blazer-portrait.jpg`,
-          width: 832,
-          height: 1248,
+          url: IMAGES.blazerPortrait,
+          width: 1024,
+          height: 1536,
           alt: `${BRAND.coachName} — ${BRAND.name} Personal Wellness & Fitness Coach in Pune`,
         },
       ],
@@ -56,7 +56,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${BRAND.siteUrl}/images/namrata-blazer-portrait.jpg`],
+      images: [IMAGES.blazerPortrait],
     },
   };
 }
@@ -90,7 +90,7 @@ export function getCoreStructuredData() {
       description:
         "Personal Wellness & Fitness Coach in Pune, Maharashtra with 5 years of experience guiding individuals in weight loss, weight gain, fitness coaching, and healthy lifestyle habits.",
       url: `${BRAND.siteUrl}/about`,
-      image: `${BRAND.siteUrl}/images/namrata-blazer-portrait.jpg`,
+      image: IMAGES.blazerPortrait,
       email: `mailto:${BRAND.email}`,
       telephone: BRAND.whatsappNumberDisplay,
       address: {
@@ -126,7 +126,7 @@ export function getCoreStructuredData() {
       "@id": `${BRAND.siteUrl}/#service`,
       name: `${BRAND.name} — Personal Wellness & Fitness Coaching`,
       url: BRAND.siteUrl,
-      image: `${BRAND.siteUrl}/images/namrata-blazer-portrait.jpg`,
+      image: IMAGES.blazerPortrait,
       provider: { "@id": personId },
       areaServed: {
         "@type": "City",

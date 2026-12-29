@@ -38,5 +38,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw supplied folder (organized copies live in public/testimonials/)
+# raw supplied folder (assets are served via Cloudinary CDN)
 /Testimonials image and video/
+/public/testimonials/

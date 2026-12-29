@@ -212,6 +212,7 @@ export interface CustomerResultPhoto {
 export interface CustomerVideoStory {
   id: string;
   src: string;
+  poster: string;
   name: string;
   role: string;
   summary: string;
@@ -220,70 +221,70 @@ export interface CustomerVideoStory {
 export const CUSTOMER_RESULT_PHOTOS: CustomerResultPhoto[] = [
   {
     id: "result-01",
-    src: "/testimonials/images/result-01-khubi.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559244/healthywithnams/testimonials/images/cds4xhgqsqrm1yluhjl6.jpg",
     title: "Khubi",
     subtitle: "Skin Transformation & 13 KGs Fat Loss",
     alt: "Khubi before and after skin transformation and 13 kg fat loss result",
   },
   {
     id: "result-02",
-    src: "/testimonials/images/result-02-meet.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559246/healthywithnams/testimonials/images/omsdwkcxyhlunalqlrp1.jpg",
     title: "Meet",
     subtitle: "Skin Transformation & 9 KGs Fat Loss",
     alt: "Meet before and after skin transformation and 9 kg fat loss result",
   },
   {
     id: "result-03",
-    src: "/testimonials/images/result-03.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559248/healthywithnams/testimonials/images/yt5zboejto5zh4xqsmj3.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 3",
   },
   {
     id: "result-04",
-    src: "/testimonials/images/result-04.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559250/healthywithnams/testimonials/images/wtmlhfqxjvak7kkgmnmc.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 4",
   },
   {
     id: "result-05",
-    src: "/testimonials/images/result-05.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559253/healthywithnams/testimonials/images/brn2hoixzdzvexzidya8.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 5",
   },
   {
     id: "result-06",
-    src: "/testimonials/images/result-06.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559255/healthywithnams/testimonials/images/emtovkyjwcioopezuco1.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 6",
   },
   {
     id: "result-07",
-    src: "/testimonials/images/result-07.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559258/healthywithnams/testimonials/images/qomowuv44g52pcl0fzvo.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 7",
   },
   {
     id: "result-08",
-    src: "/testimonials/images/result-08.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559262/healthywithnams/testimonials/images/jowprywx75fxcsal7lst.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 8",
   },
   {
     id: "result-09",
-    src: "/testimonials/images/result-09.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559264/healthywithnams/testimonials/images/ax6xey1geqqsoykue85o.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 9",
   },
   {
     id: "result-10",
-    src: "/testimonials/images/result-10.jpg",
+    src: "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798559268/healthywithnams/testimonials/images/cusvwv1bi2j80vh3ceeg.jpg",
     title: "Before & After Result",
     subtitle: "Wellness & Weight Management Journey",
     alt: "Client before and after wellness transformation result 10",
@@ -293,7 +294,9 @@ export const CUSTOMER_RESULT_PHOTOS: CustomerResultPhoto[] = [
 export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
   {
     id: "video-01",
-    src: "/testimonials/videos/video-01-roshni.mp4",
+    src: "https://res.cloudinary.com/djzx7f5te/video/upload/f_mp4,q_auto/v1798559279/healthywithnams/testimonials/videos/e5iiuuinhlsujxosdcud.mp4",
+    poster:
+      "https://res.cloudinary.com/djzx7f5te/video/upload/so_1,f_jpg,q_auto/v1798559279/healthywithnams/testimonials/videos/e5iiuuinhlsujxosdcud.jpg",
     name: "Roshni",
     role: "Homemaker & Mother of 2",
     summary:
@@ -301,7 +304,9 @@ export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
   },
   {
     id: "video-02",
-    src: "/testimonials/videos/video-02-mother-chef.mp4",
+    src: "https://res.cloudinary.com/djzx7f5te/video/upload/f_mp4,q_auto/v1798559293/healthywithnams/testimonials/videos/s9mpry6eckyv6jzafehi.mp4",
+    poster:
+      "https://res.cloudinary.com/djzx7f5te/video/upload/so_1,f_jpg,q_auto/v1798559293/healthywithnams/testimonials/videos/s9mpry6eckyv6jzafehi.jpg",
     name: "Mother & Chef",
     role: "12 KG Weight Loss Story",
     summary:
@@ -309,7 +314,9 @@ export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
   },
   {
     id: "video-04",
-    src: "/testimonials/videos/video-04-khusboo.mp4",
+    src: "https://res.cloudinary.com/djzx7f5te/video/upload/f_mp4,q_auto/v1798559322/healthywithnams/testimonials/videos/hd2h7etq9hysryxwo4nt.mp4",
+    poster:
+      "https://res.cloudinary.com/djzx7f5te/video/upload/so_1,f_jpg,q_auto/v1798559322/healthywithnams/testimonials/videos/hd2h7etq9hysryxwo4nt.jpg",
     name: "Khusboo",
     role: "Working Professional in School",
     summary:
@@ -317,7 +324,9 @@ export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
   },
   {
     id: "video-03",
-    src: "/testimonials/videos/video-03-accounting.mp4",
+    src: "https://res.cloudinary.com/djzx7f5te/video/upload/f_mp4,q_auto/v1798559310/healthywithnams/testimonials/videos/ey1y1sq4lojs7eiipdvx.mp4",
+    poster:
+      "https://res.cloudinary.com/djzx7f5te/video/upload/so_1,f_jpg,q_auto/v1798559310/healthywithnams/testimonials/videos/ey1y1sq4lojs7eiipdvx.jpg",
     name: "Accounting Professional",
     role: "Mother of 2",
     summary:
@@ -325,7 +334,9 @@ export const CUSTOMER_VIDEO_STORIES: CustomerVideoStory[] = [
   },
   {
     id: "video-05",
-    src: "/testimonials/videos/video-05-geetaben.mp4",
+    src: "https://res.cloudinary.com/djzx7f5te/video/upload/f_mp4,q_auto/v1798559358/healthywithnams/testimonials/videos/evv8qs9b2pfa8sidw31f.mp4",
+    poster:
+      "https://res.cloudinary.com/djzx7f5te/video/upload/so_1,f_jpg,q_auto/v1798559358/healthywithnams/testimonials/videos/evv8qs9b2pfa8sidw31f.jpg",
     name: "Geetaben",
     role: "Cancer Survivor • Community Story",
     summary:

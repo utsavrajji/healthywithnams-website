@@ -302,7 +302,8 @@ export function CustomerTestimonialsShowcase({
               >
                 <div className="relative aspect-[9/14] max-h-[380px] w-full bg-black">
                   <video
-                    src={`${video.src}#t=0.5`}
+                    src={video.src}
+                    poster={video.poster}
                     controls
                     playsInline
                     preload="metadata"
