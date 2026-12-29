@@ -191,7 +191,8 @@ export const WHY_CHOOSE_ITEMS = [
 export const IMAGES = {
   logoFull: "/images/healthywithnams-logo-full.png",
   emblem: "/images/healthywithnams-emblem.png",
-  blazerPortrait: "/images/namrata-blazer-portrait.jpg",
+  blazerPortrait:
+    "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798558784/healthywithnams/images/gbltpmk8rl41rkhbwkag.jpg",
   outdoorPortrait: "/images/namrata-outdoor-portrait.jpg",
   pageantPoster: "/images/pageant-vishwasundari-poster.jpg",
   pageantPortrait: "/images/namrata-pageant-portrait.jpg",
