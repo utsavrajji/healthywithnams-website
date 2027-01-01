@@ -63,11 +63,11 @@ export function MeetCoachSection() {
                 <div className="group relative overflow-hidden rounded-2xl sm:rounded-[1.5rem] border border-white/20 bg-white shadow-[0_18px_40px_-10px_rgba(0,0,0,0.45)]">
                   <div className="relative aspect-[4/5] w-full">
                     <Image
-                      src={IMAGES.outdoorPortrait}
+                      src={IMAGES.coachSeatedPortrait}
                       alt={`${BRAND.coachName} — Personal Wellness & Fitness Coach`}
                       fill
                       sizes="(max-width: 640px) 40vw, (max-width: 1024px) 42vw, 38vw"
-                      className="object-cover object-[50%_14%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="object-cover object-[50%_12%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>

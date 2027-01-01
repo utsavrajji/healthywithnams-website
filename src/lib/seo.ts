@@ -108,7 +108,12 @@ export function getCoreStructuredData() {
       "@id": orgId,
       name: BRAND.name,
       url: BRAND.siteUrl,
-      logo: `${BRAND.siteUrl}/images/healthywithnams-logo-full.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${BRAND.siteUrl}/icon-512x512.png`,
+        width: 512,
+        height: 512,
+      },
       founder: { "@id": personId },
       email: BRAND.email,
       telephone: BRAND.whatsappNumberDisplay,
@@ -152,6 +157,7 @@ export function getCoreStructuredData() {
       "@type": "WebSite",
       "@id": websiteId,
       name: BRAND.name,
+      alternateName: ["HealthyWithNams", "healthywithnams.online"],
       url: BRAND.siteUrl,
       publisher: { "@id": orgId },
       creator: {

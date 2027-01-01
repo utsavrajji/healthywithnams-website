@@ -193,6 +193,8 @@ export const IMAGES = {
   emblem: "/images/healthywithnams-emblem.png",
   blazerPortrait:
     "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798558784/healthywithnams/images/gbltpmk8rl41rkhbwkag.jpg",
+  coachSeatedPortrait:
+    "https://res.cloudinary.com/djzx7f5te/image/upload/f_auto,q_auto/v1798787195/healthywithnams/images/axswvpxtictv2eljzuwr.jpg",
   outdoorPortrait: "/images/namrata-outdoor-portrait.jpg",
   pageantPoster: "/images/pageant-vishwasundari-poster.jpg",
   pageantPortrait: "/images/namrata-pageant-portrait.jpg",

@@ -22,6 +22,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
+  applicationName: BRAND.name,
   title: {
     default: `${BRAND.name} | Personal Wellness & Fitness Coach in Pune — ${BRAND.shortCoachName}`,
     template: `%s | ${BRAND.name}`,
@@ -32,6 +33,17 @@ export const metadata: Metadata = {
   authors: [{ name: BRAND.coachName }],
   creator: BRAND.partner.name,
   publisher: BRAND.name,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,
